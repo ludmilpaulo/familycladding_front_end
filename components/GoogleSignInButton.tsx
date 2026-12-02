@@ -26,11 +26,14 @@ const GoogleSignInButton: React.FC<Props> = ({ onCredential, disabled }) => {
   const onCredentialRef = useRef(onCredential);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Web Client ID is public by design; keep a production fallback so GIS works
-  // even when Vercel env is missing (must match backend GOOGLE_CLIENT_ID).
-  const clientId =
-    process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ||
+  // Web Client ID is public by design. Prefer env when it matches the Family
+  // Cladding OAuth client; ignore stale Vercel values from older projects.
+  const FALLBACK_GOOGLE_CLIENT_ID =
     "913838823138-kbibo823pr1vvjlitphh34rgam8mjo1s.apps.googleusercontent.com";
+  const fromEnv = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
+  const clientId = fromEnv.startsWith("913838823138-")
+    ? fromEnv
+    : FALLBACK_GOOGLE_CLIENT_ID;
 
   useEffect(() => {
     onCredentialRef.current = onCredential;
