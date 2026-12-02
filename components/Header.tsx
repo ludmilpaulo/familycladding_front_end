@@ -9,7 +9,6 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import { baseAPI } from "@/useAPI/fetchData";
 import { unwrapList } from "@/lib/config";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { trackEvent } from "@/components/seo/Analytics";
 
 interface HeaderData {
@@ -89,29 +88,25 @@ const Header: React.FC = () => {
               {t("header.hours")}
             </span>
           </div>
-          <div className="flex items-center gap-4 shrink-0">
-            <p className="tracking-[0.18em] uppercase text-brand-gold hidden lg:block">
-              {t("header.tagline")}
-            </p>
-            <LanguageSwitcher />
-          </div>
+          <p className="tracking-[0.18em] uppercase text-brand-gold shrink-0 hidden sm:block">
+            {t("header.tagline")}
+          </p>
         </div>
       </div>
 
       <div className="container-custom h-[4.25rem] md:h-[4.75rem] flex items-center justify-between gap-3">
-        <Link href="/" className="relative flex-shrink-0 max-w-[70%]">
-          {headerData?.logo ? (
-            <Image
-              src={headerData.logo}
-              alt="Family Cladding"
-              width={240}
-              height={72}
-              priority
-              className="h-11 sm:h-12 md:h-14 w-auto max-w-full object-contain drop-shadow-[0_0_18px_rgba(201,162,39,0.28)]"
-            />
-          ) : (
-            <span className="font-display text-xl sm:text-2xl text-brand-gold">Family Cladding</span>
-          )}
+        <Link href="/" className="relative flex-shrink-0 max-w-[70%] inline-flex items-center gap-2.5">
+          <Image
+            src="/brand/logo.png"
+            alt="Family Cladding"
+            width={56}
+            height={56}
+            priority
+            className="h-11 w-11 sm:h-12 sm:w-12 md:h-14 md:w-14 object-contain drop-shadow-[0_0_18px_rgba(201,162,39,0.28)]"
+          />
+          <span className="font-display text-lg sm:text-xl md:text-2xl text-brand-gold leading-none">
+            Family Cladding
+          </span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
@@ -132,9 +127,6 @@ const Header: React.FC = () => {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="md:hidden">
-            <LanguageSwitcher />
-          </div>
           <Link
             href="/contact"
             className="hidden sm:inline-flex btn-accent !py-2.5 !px-5 text-sm"

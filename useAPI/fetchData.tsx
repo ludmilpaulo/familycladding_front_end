@@ -1,51 +1,32 @@
-export { baseAPI, mediaUrl } from '@/lib/config';
-import { baseAPI, unwrapList } from '@/lib/config';
+export { baseAPI, mediaUrl } from "@/lib/config";
+import { baseAPI, unwrapList } from "@/lib/config";
+import { withCmsFallback, withCmsFallbackOne } from "@/lib/cmsFallback";
 
-import axios from 'axios';
-import { ContactFormData, Service, TeamMemberData, WhyChooseUsData } from '@/types';
+import axios from "axios";
+import { ContactFormData, Service, TeamMemberData, WhyChooseUsData } from "@/types";
 
-import { Project } from '@/types';
+import { Project } from "@/types";
 
-export const fetchServices = async (): Promise<Service[]> => {
-  const res = await fetch(`${baseAPI}/service/services/`);
-  const data = await res.json();
-  return unwrapList<Service>(data);
-};
+export const fetchServices = async (): Promise<Service[]> =>
+  withCmsFallback<Service>("services", async () => {
+    const res = await fetch(`${baseAPI}/service/services/`);
+    if (!res.ok) throw new Error("Failed to fetch services");
+    return unwrapList<Service>(await res.json());
+  });
 
-
-export const CarouselListCreateAPIView = async () => {
-  try {
+export const CarouselListCreateAPIView = async () =>
+  withCmsFallback("carousels", async () => {
     const response = await fetch(`${baseAPI}/info/carousels/`);
-    if (!response.ok) {
-      throw new Error('Network response was not ok');
-    }
-    const data = await response.json();
-    return unwrapList(data);
-  } catch (error) {
-    console.error('Error fetching images:', error);
-    throw error;
-  }
-};
+    if (!response.ok) throw new Error("Network response was not ok");
+    return unwrapList(await response.json());
+  });
 
-
-
-
-
-const fetchProjects = async (): Promise<Project[]> => {
-  try {
+const fetchProjects = async (): Promise<Project[]> =>
+  withCmsFallback<Project>("projects", async () => {
     const response = await fetch(`${baseAPI}/project/projects/`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch projects');
-    }
+    if (!response.ok) throw new Error("Failed to fetch projects");
     return unwrapList<Project>(await response.json());
-  } catch (error) {
-    console.error('Error fetching projects:', error);
-    return [];
-  }
-};
-
-
-
+  });
 
 export { fetchProjects };
 
@@ -67,28 +48,20 @@ export interface AboutUsData {
 }
 
 export async function fetchAboutUsData(): Promise<AboutUsData | null> {
-  try {
+  return withCmsFallbackOne<AboutUsData>("aboutus", async () => {
     const response = await fetch(`${baseAPI}/info/aboutus/`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch data');
-    }
+    if (!response.ok) throw new Error("Failed to fetch data");
     const data = await response.json();
     return unwrapList<AboutUsData>(data)[0] || null;
-  } catch (error) {
-    console.error('Error fetching about us data:', error);
-    return null;
-  }
+  });
 }
 
-
-
-
-
-export const fetchTeamData = async (): Promise<TeamMemberData[]> => {
-  const response = await fetch(`${baseAPI}/info/teams/`);
-  const data = await response.json();
-  return unwrapList<TeamMemberData>(data);
-};
+export const fetchTeamData = async (): Promise<TeamMemberData[]> =>
+  withCmsFallback<TeamMemberData>("teams", async () => {
+    const response = await fetch(`${baseAPI}/info/teams/`);
+    if (!response.ok) throw new Error("Failed to fetch team");
+    return unwrapList<TeamMemberData>(await response.json());
+  });
 
 export const fetchWhyChooseUsData = async (): Promise<WhyChooseUsData> => {
   const response = await fetch(`${baseAPI}/info/whychooseus/`);
@@ -99,16 +72,13 @@ export const fetchWhyChooseUsData = async (): Promise<WhyChooseUsData> => {
 
 export const submitContactForm = async (formData: ContactFormData): Promise<void> => {
   await fetch(`${baseAPI}/info/contacts/`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(formData),
   });
 };
-
-
-
 
 export interface Testimonial {
   id: number;
@@ -120,23 +90,20 @@ export interface Testimonial {
   stars: number;
 }
 
-export const fetchTestimonials = async (): Promise<Testimonial[]> => {
-  try {
+export const fetchTestimonials = async (): Promise<Testimonial[]> =>
+  withCmsFallback<Testimonial>("testimonials", async () => {
     const response = await axios.get(`${baseAPI}/info/testimonials/`);
     return unwrapList<Testimonial>(response.data);
-  } catch (error) {
-    throw new Error('Failed to fetch testimonials');
-  }
-};
+  });
 
 export const postTestimonial = async (formData: FormData): Promise<void> => {
   try {
     await axios.post(`${baseAPI}/info/testimonials/`, formData, {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        "Content-Type": "multipart/form-data",
       },
     });
-  } catch (error) {
-    throw new Error('Failed to post testimonial');
+  } catch {
+    throw new Error("Failed to post testimonial");
   }
 };

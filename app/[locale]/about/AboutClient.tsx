@@ -14,12 +14,12 @@ import {
 } from "react-icons/fa";
 import {
   AboutUsData,
-  baseAPI,
   fetchAboutUsData,
   fetchTeamData,
   fetchTestimonials,
   Testimonial,
 } from "@/useAPI/fetchData";
+import { mediaUrl } from "@/lib/config";
 import { TeamMemberData } from "@/types";
 
 const AboutPage: React.FC = () => {
@@ -59,7 +59,7 @@ const AboutPage: React.FC = () => {
     const doc = parser.parseFromString(html, "text/html");
     doc.querySelectorAll("img").forEach((img) => {
       const src = img.getAttribute("src");
-      if (src?.startsWith("/")) img.setAttribute("src", `${baseAPI}${src}`);
+      if (src) img.setAttribute("src", mediaUrl(src));
     });
     return doc.body.innerHTML;
   };
@@ -99,7 +99,7 @@ const AboutPage: React.FC = () => {
       <section className="page-hero pt-28 relative overflow-hidden">
         {aboutUsData?.backgroundImage && (
           <Image
-            src={aboutUsData.backgroundImage}
+            src={mediaUrl(aboutUsData.backgroundImage)}
             alt=""
             fill
             priority
@@ -183,7 +183,7 @@ const AboutPage: React.FC = () => {
               {aboutUsData?.logo && (
                 <div className="rounded-sm bg-brand-black p-6 mb-6 flex items-center justify-center">
                   <Image
-                    src={aboutUsData.logo}
+                    src={mediaUrl(aboutUsData.logo)}
                     alt="Family Cladding logo"
                     width={280}
                     height={120}
@@ -331,7 +331,7 @@ const AboutPage: React.FC = () => {
                   <div className="relative h-64 bg-neutral-200">
                     {member.image && (
                       <Image
-                        src={member.image}
+                        src={mediaUrl(member.image)}
                         alt={member.name}
                         fill
                         className="object-cover"
@@ -375,7 +375,7 @@ const AboutPage: React.FC = () => {
                   <footer className="mt-5 flex items-center gap-3">
                     {item.image && (
                       <Image
-                        src={item.image}
+                        src={mediaUrl(item.image)}
                         alt={item.author}
                         width={44}
                         height={44}

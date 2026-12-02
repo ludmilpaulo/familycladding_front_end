@@ -45,7 +45,15 @@ export default async function proxy(request: NextRequest) {
 
   // Attempt live redirect lookup for exact path matches (best-effort, short timeout)
   try {
-    const api = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:8001";
+    const api =
+      process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") &&
+      !/^(https?:\/\/)?(localhost|127\.0\.0\.1)(:\d+)?$/i.test(
+        process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, ""),
+      )
+        ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")
+        : process.env.NODE_ENV === "production"
+          ? "https://lopes.pythonanywhere.com"
+          : "http://127.0.0.1:8001";
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 400);
     const res = await fetch(`${api}/redirects/active/`, {

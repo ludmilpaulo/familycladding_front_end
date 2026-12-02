@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { CarouselListCreateAPIView } from "@/useAPI/fetchData";
+import { mediaUrl } from "@/lib/config";
 
 interface CarouselImage {
   image: string;
@@ -37,7 +38,7 @@ const MainBanner: React.FC = () => {
   }, [carouselData]);
 
   const slide = carouselData[0];
-  const currentImage = slide?.image?.[currentImageIndex]?.image;
+  const currentImage = mediaUrl(slide?.image?.[currentImageIndex]?.image);
   const headline = (slide?.title || "Premium stone cladding crafted to last")
     .replace(/\b\w/g, (c) => c.toUpperCase());
   const support =

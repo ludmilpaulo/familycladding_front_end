@@ -1,7 +1,8 @@
 "use client";
 import { FaStar, FaQuoteRight } from 'react-icons/fa';
 import Image from 'next/image';
-import { AboutUsData, fetchAboutUsData, fetchTestimonials, Testimonial } from '@/useAPI/fetchData';
+import { fetchTestimonials, Testimonial } from '@/useAPI/fetchData';
+import { mediaUrl } from '@/lib/config';
 import { useState, useEffect } from 'react';
 
 const TestimonialCard: React.FC = () => {
@@ -35,7 +36,7 @@ const TestimonialCard: React.FC = () => {
       <div className="flex mt-14 md:flex">
         <div className="relative lg:w-1/2 sm:w-96 xl:h-96 h-80">
           <Image
-            src={currentTestimonial.image}
+            src={mediaUrl(currentTestimonial.image)}
             alt="image of profile"
             className="w-full h-full flex-shrink-0 object-fit object-cover shadow-lg rounded"
             width={300}

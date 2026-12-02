@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { fetchTeamData } from "@/useAPI/fetchData";
+import { mediaUrl } from "@/lib/config";
 import { TeamMemberData } from "@/types";
 
 const TeamSection: React.FC = () => {
@@ -31,7 +32,7 @@ const TeamSection: React.FC = () => {
           <div className="relative h-64 bg-neutral-200">
             {member.image && (
               <Image
-                src={member.image}
+                src={mediaUrl(member.image)}
                 alt={member.name}
                 fill
                 className="object-cover"

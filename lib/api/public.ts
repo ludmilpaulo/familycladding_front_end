@@ -1,11 +1,27 @@
 import { baseAPI, unwrapList } from "@/lib/config";
 import type { Project, Service } from "@/types";
+import { readFile } from "fs/promises";
+import path from "path";
 
 const revalidate = 120;
 
-async function apiGet<T>(path: string): Promise<T | null> {
+type FallbackKey = "services" | "projects" | "aboutus" | "carousels" | "testimonials" | "teams";
+
+async function readFallback<T>(key: FallbackKey): Promise<T[]> {
   try {
-    const res = await fetch(`${baseAPI}${path}`, {
+    const file = path.join(process.cwd(), "public", "cms", "fallback.json");
+    const raw = await readFile(file, "utf8");
+    const json = JSON.parse(raw) as Record<string, unknown>;
+    const rows = json[key];
+    return Array.isArray(rows) ? (rows as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function apiGet<T>(pathName: string): Promise<T | null> {
+  try {
+    const res = await fetch(`${baseAPI}${pathName}`, {
       next: { revalidate },
     });
     if (!res.ok) return null;
@@ -17,20 +33,30 @@ async function apiGet<T>(path: string): Promise<T | null> {
 
 export async function getServices(): Promise<Service[]> {
   const data = await apiGet<Service[] | { results?: Service[] }>("/service/services/");
-  return unwrapList(data);
+  const list = unwrapList(data);
+  if (list.length > 0) return list;
+  return readFallback<Service>("services");
 }
 
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
-  return apiGet<Service>(`/service/services/slug/${encodeURIComponent(slug)}/`);
+  const live = await apiGet<Service>(`/service/services/slug/${encodeURIComponent(slug)}/`);
+  if (live) return live;
+  const all = await readFallback<Service>("services");
+  return all.find((s) => s.slug === slug) || null;
 }
 
 export async function getProjects(): Promise<Project[]> {
   const data = await apiGet<Project[] | { results?: Project[] }>("/project/projects/");
-  return unwrapList(data);
+  const list = unwrapList(data);
+  if (list.length > 0) return list;
+  return readFallback<Project>("projects");
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
-  return apiGet<Project>(`/project/projects/slug/${encodeURIComponent(slug)}/`);
+  const live = await apiGet<Project>(`/project/projects/slug/${encodeURIComponent(slug)}/`);
+  if (live) return live;
+  const all = await readFallback<Project>("projects");
+  return all.find((p) => p.slug === slug) || null;
 }
 
 export type BlogPost = {

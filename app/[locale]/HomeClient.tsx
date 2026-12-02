@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import MainBanner from "@/components/MainBanner";
 import ServiceCard from "@/components/ServiceCard";
 import { fetchServices, fetchProjects, fetchTestimonials, Testimonial } from "@/useAPI/fetchData";
+import { mediaUrl } from "@/lib/config";
 import { Service, Project } from "@/types";
 
 const Home: React.FC = () => {
@@ -160,7 +161,7 @@ const Home: React.FC = () => {
                     {project.pictures?.[0]?.image && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={project.pictures[0].image}
+                        src={mediaUrl(project.pictures[0].image)}
                         alt={project.name}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
