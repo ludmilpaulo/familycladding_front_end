@@ -8,7 +8,7 @@ const LEGACY_SERVICE_REDIRECTS: Record<string, string> = {
   // Filled at build/runtime via env optional map; CMS redirects preferred.
 };
 
-export default async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const fullPath = `${pathname}${search}`;
 
