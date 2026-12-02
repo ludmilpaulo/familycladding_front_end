@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import CmsImage from "@/components/CmsImage";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -75,7 +75,7 @@ export default async function BlogIndexPage({
                   <Link href={`/blog/${post.slug}`} className="flex flex-col h-full">
                     <div className="relative h-48 bg-neutral-200">
                       {image ? (
-                        <Image
+                        <CmsImage
                           src={image}
                           alt={post.featured_image_alt || post.title}
                           fill

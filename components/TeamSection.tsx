@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { fetchTeamData } from "@/useAPI/fetchData";
 import { mediaUrl } from "@/lib/config";
 import { TeamMemberData } from "@/types";
+import CmsImage from "@/components/CmsImage";
 
 const TeamSection: React.FC = () => {
   const [team, setTeam] = useState<TeamMemberData[]>([]);
@@ -31,7 +31,7 @@ const TeamSection: React.FC = () => {
         >
           <div className="relative h-64 bg-neutral-200">
             {member.image && (
-              <Image
+              <CmsImage
                 src={mediaUrl(member.image)}
                 alt={member.name}
                 fill

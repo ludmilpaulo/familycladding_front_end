@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import CmsImage from "@/components/CmsImage";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -101,7 +101,7 @@ export default async function BlogPostPage({
         <div className="container-custom max-w-3xl">
           {image ? (
             <div className="relative aspect-[16/9] mb-10 overflow-hidden rounded-sm border border-[var(--border-soft)]">
-              <Image
+              <CmsImage
                 src={image}
                 alt={post.featured_image_alt || post.title}
                 fill

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import CmsImage from "@/components/CmsImage";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
@@ -111,7 +111,7 @@ export default async function ServiceDetailPage({
           <aside className="lg:col-span-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[var(--border-soft)] bg-neutral-200">
               {image ? (
-                <Image
+                <CmsImage
                   src={image}
                   alt={title}
                   fill

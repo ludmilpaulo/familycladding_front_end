@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import CmsImage from "@/components/CmsImage";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
@@ -98,7 +98,7 @@ export default async function ProjectDetailPage({
         <div className="container-custom space-y-10">
           {hero ? (
             <div className="relative aspect-[16/9] overflow-hidden rounded-sm border border-[var(--border-soft)] bg-neutral-200">
-              <Image
+              <CmsImage
                 src={hero}
                 alt={project.name}
                 fill
@@ -120,7 +120,7 @@ export default async function ProjectDetailPage({
                   key={`${pic.image}-${index}`}
                   className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[var(--border-soft)] bg-neutral-200"
                 >
-                  <Image
+                  <CmsImage
                     src={src}
                     alt={`${project.name} photo ${index + 2}`}
                     fill

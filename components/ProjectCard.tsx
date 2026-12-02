@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Image from "next/image";
 import { format, isValid, parseISO } from "date-fns";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { Link } from "@/i18n/routing";
 import { mediaUrl } from "@/lib/config";
+import CmsImage from "@/components/CmsImage";
 
 interface Picture {
   image: string;
@@ -60,7 +60,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
     <article className="group h-full flex flex-col overflow-hidden rounded-sm border border-[var(--border-soft)] bg-white shadow-soft">
       <div className="relative h-64 sm:h-72 bg-neutral-200 overflow-hidden">
         {current ? (
-          <Image
+          <CmsImage
             src={current}
             alt={project.name}
             fill

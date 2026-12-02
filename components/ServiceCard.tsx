@@ -1,11 +1,11 @@
 "use client";
 
 import { FC, useMemo } from "react";
-import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 import { Link } from "@/i18n/routing";
 import { Service } from "@/types";
 import { mediaUrl } from "@/lib/config";
+import CmsImage from "@/components/CmsImage";
 
 import { displayServiceTitle } from "@/lib/services/display";
 
@@ -60,7 +60,7 @@ const ServiceCard: FC<ServiceCardProps> = ({ service }) => {
       >
         <div className="relative h-56 sm:h-60 overflow-hidden bg-neutral-200">
           {image ? (
-            <Image
+            <CmsImage
               src={image}
               alt={title}
               fill

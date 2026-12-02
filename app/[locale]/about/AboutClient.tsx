@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "@/i18n/routing";
-import Image from "next/image";
+import CmsImage from "@/components/CmsImage";
 import { motion } from "framer-motion";
 import {
   FaEnvelope,
@@ -98,7 +98,7 @@ const AboutPage: React.FC = () => {
     <div className="bg-stone-sheen min-h-screen">
       <section className="page-hero pt-28 relative overflow-hidden">
         {aboutUsData?.backgroundImage && (
-          <Image
+          <CmsImage
             src={mediaUrl(aboutUsData.backgroundImage)}
             alt=""
             fill
@@ -182,7 +182,7 @@ const AboutPage: React.FC = () => {
             <div className="rounded-sm border border-[var(--border-soft)] bg-white p-6 shadow-soft">
               {aboutUsData?.logo && (
                 <div className="rounded-sm bg-brand-black p-6 mb-6 flex items-center justify-center">
-                  <Image
+                  <CmsImage
                     src={mediaUrl(aboutUsData.logo)}
                     alt="Family Cladding logo"
                     width={280}
@@ -330,7 +330,7 @@ const AboutPage: React.FC = () => {
                 >
                   <div className="relative h-64 bg-neutral-200">
                     {member.image && (
-                      <Image
+                      <CmsImage
                         src={mediaUrl(member.image)}
                         alt={member.name}
                         fill
@@ -374,7 +374,7 @@ const AboutPage: React.FC = () => {
                   </p>
                   <footer className="mt-5 flex items-center gap-3">
                     {item.image && (
-                      <Image
+                      <CmsImage
                         src={mediaUrl(item.image)}
                         alt={item.author}
                         width={44}

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/routing";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
 import { CarouselListCreateAPIView } from "@/useAPI/fetchData";
 import { mediaUrl } from "@/lib/config";
+import CmsImage from "@/components/CmsImage";
 
 interface CarouselImage {
   image: string;
@@ -57,7 +57,7 @@ const MainBanner: React.FC = () => {
             transition={{ duration: 1.1 }}
             className="absolute inset-0"
           >
-            <Image
+            <CmsImage
               src={currentImage}
               alt={slide?.title || "Family Cladding project"}
               fill
