@@ -2,6 +2,7 @@
 import React from 'react';
 import AdminLayout from '@/components/AdminLayout';
 import CRUDTable from '@/components/CRUDTable';
+import { mediaUrl } from '@/lib/config';
 
 const CarouselAdmin: React.FC = () => {
   const columns = [
@@ -16,7 +17,7 @@ const CarouselAdmin: React.FC = () => {
           {value?.slice(0, 3).map((img, index) => (
             <img
               key={index}
-              src={`https://lopes.pythonanywhere.com${img.image}`}
+              src={mediaUrl(img.image)}
               alt={`Carousel ${index + 1}`}
               className="w-12 h-12 object-cover rounded"
             />

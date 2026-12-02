@@ -5,6 +5,18 @@ export interface Service {
     logo: string;
     description: string;
     price: number;
+    slug?: string;
+    seo_title?: string;
+    meta_description?: string;
+    focus_keyword?: string;
+    related_keywords?: string;
+    og_image?: string | null;
+    canonical_url?: string;
+    robots_index?: boolean;
+    robots_follow?: boolean;
+    locale_status?: Record<string, string>;
+    locale_seo?: Record<string, { seo_title?: string; meta_description?: string }>;
+    updated_at?: string;
   }
  
 
@@ -20,10 +32,18 @@ interface Project {
   id: number;
   name: string;
   description: string;
-  start_date: string; // Assuming it's in ISO date string format (e.g., "2024-04-23")
-  end_date: string; // Assuming it's in ISO date string format (e.g., "2024-04-30")
-  pictures: ProjectImage[]; // Array of project images
-  category: string; // Added category property
+  start_date: string;
+  end_date: string;
+  pictures: ProjectImage[];
+  category?: string;
+  slug?: string;
+  seo_title?: string;
+  meta_description?: string;
+  focus_keyword?: string;
+  og_image?: string | null;
+  robots_index?: boolean;
+  locale_status?: Record<string, string>;
+  updated_at?: string;
 }
 
 export type { Project, ProjectImage };

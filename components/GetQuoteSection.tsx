@@ -1,5 +1,6 @@
 import React from 'react';
 import { baseAPI } from '@/useAPI/fetchData';
+import { unwrapList } from '@/lib/config';
 
 interface HeaderData {
   born_date: string;
@@ -21,7 +22,7 @@ const GetQuoteSection: React.FC = () => {
     fetch(`${baseAPI}/info/aboutus/`)
       .then((response) => response.json())
       .then((data) => {
-        setHeaderData(data[0]);
+        setHeaderData(unwrapList<HeaderData>(data)[0] || null);
       })
       .catch((error) => console.error('Error fetching data:', error));
   }, []);

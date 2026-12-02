@@ -1,19 +1,46 @@
-import { FC } from "react";
-import { motion } from "framer-motion";
-import { Service } from "@/types";
-import Image from "next/image";
-import Link from "next/link";
-import { FaArrowRight, FaStar } from "react-icons/fa";
+"use client";
 
-// Function to extract plain text from HTML and truncate it
-const truncateText = (htmlContent: string, maxLength: number) => {
-  if (typeof window === 'undefined') return htmlContent; // SSR safe
-  const tempDiv = document.createElement("div");
-  tempDiv.innerHTML = htmlContent;
-  const plainText = tempDiv.textContent || "";
-  return plainText.length > maxLength
-    ? `${plainText.substring(0, maxLength)}...`
-    : plainText;
+import { FC, useMemo } from "react";
+import Image from "next/image";
+import { FaArrowRight } from "react-icons/fa";
+import { Link } from "@/i18n/routing";
+import { Service } from "@/types";
+import { mediaUrl } from "@/lib/config";
+
+import { displayServiceTitle } from "@/lib/services/display";
+
+export { displayServiceTitle };
+
+const BLURBS: Record<string, string> = {
+  tiling:
+    "Precision tiling and façade finishes for durable, clean detailing on residential and commercial elevations.",
+  "dry pack":
+    "Specialist dry-pack stonework that builds texture, structure, and lasting architectural character.",
+  timber:
+    "Warm timber cladding with refined lines, weather performance, and carefully detailed junctions.",
+  stone:
+    "Natural stone cladding selected for colour, durability, and architecture-ready façade presence.",
+  slate:
+    "Premium slate accents that add depth, contrast, and a refined finish to modern elevations.",
+  brick:
+    "Classic brick cladding compositions balanced with contemporary stone and façade detailing.",
+};
+
+const toPlainText = (html: string) => {
+  if (typeof window === "undefined") {
+    return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  }
+  const el = document.createElement("div");
+  el.innerHTML = html;
+  return (el.textContent || "").replace(/\s+/g, " ").trim();
+};
+
+export const serviceBlurb = (service: Service) => {
+  const key = (service.title || "").trim().toLowerCase();
+  const mappedKey = key === "tilling" ? "tiling" : key === "bricks" ? "brick" : key;
+  if (BLURBS[mappedKey]) return BLURBS[mappedKey];
+  const plain = toPlainText(service.description || "");
+  return plain.length > 120 ? `${plain.slice(0, 120).trim()}…` : plain;
 };
 
 interface ServiceCardProps {
@@ -21,76 +48,54 @@ interface ServiceCardProps {
 }
 
 const ServiceCard: FC<ServiceCardProps> = ({ service }) => {
-  const truncatedDescription = truncateText(service.description, 120);
+  const title = displayServiceTitle(service.title);
+  const description = useMemo(() => serviceBlurb(service), [service]);
+  const image = mediaUrl(service.logo);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -5 }}
-      className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl overflow-hidden transition-all duration-300 transform hover:scale-[1.02] border border-gray-100"
-    >
+    <article className="group h-full flex flex-col overflow-hidden rounded-sm border border-[var(--border-soft)] bg-white shadow-soft">
       <Link
-        href={{
-          pathname: "/serviceDetails",
-          query: {
-            title: service.title,
-            image: service.logo,
-            description: service.description,
-          },
-        }}
-        className="block h-full"
+        href={service.slug ? `/services/${service.slug}` : `/services`}
+        className="flex h-full flex-col"
       >
-        {/* Image Container */}
-        <div className="relative h-48 sm:h-52 md:h-56 w-full overflow-hidden">
-          <Image 
-            src={service.logo} 
-            alt={service.title} 
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-110" 
-          />
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          
-          {/* Price Badge */}
-          {service.price && (
-            <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-lg">
+        <div className="relative h-56 sm:h-60 overflow-hidden bg-neutral-200">
+          {image ? (
+            <Image
+              src={image}
+              alt={title}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes="(max-width:768px) 100vw, 33vw"
+            />
+          ) : null}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+          <div className="absolute top-3 left-3">
+            <span className="inline-flex px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] font-semibold bg-brand-black/85 text-brand-gold border border-brand-gold/40">
+              Service
+            </span>
+          </div>
+          {service.price ? (
+            <div className="absolute top-3 right-3 bg-gold-gradient text-neutral-950 px-3 py-1 text-xs font-semibold">
               From R{service.price}
             </div>
-          )}
-          
-          {/* Rating Stars */}
-          <div className="absolute top-4 left-4 flex items-center space-x-1">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <FaStar key={star} className="w-3 h-3 text-yellow-400 fill-current" />
-            ))}
+          ) : null}
+        </div>
+
+        <div className="p-5 flex flex-col flex-1">
+          <h3 className="font-display text-2xl text-brand-ink leading-tight group-hover:text-brand-gold-deep transition-colors">
+            {title}
+          </h3>
+          <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed flex-1">
+            {description}
+          </p>
+          <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink">
+            <span>View service</span>
+            <FaArrowRight className="w-3 h-3 text-brand-gold transition-transform group-hover:translate-x-1" />
           </div>
         </div>
-
-        {/* Content */}
-        <div className="p-6">
-          <h3 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 group-hover:text-blue-600 transition-colors duration-300">
-            {service.title}
-          </h3>
-          
-          <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4 line-clamp-3">
-            {truncatedDescription}
-          </p>
-          
-          {/* Action Button */}
-          <motion.div
-            whileHover={{ x: 5 }}
-            className="inline-flex items-center space-x-2 text-blue-600 font-semibold group-hover:text-blue-700 transition-colors duration-300"
-          >
-            <span>Learn More</span>
-            <FaArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </motion.div>
-        </div>
-
-        {/* Bottom Border Effect */}
-        <div className="h-1 bg-gradient-to-r from-blue-500 to-purple-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+        <div className="h-1 bg-gold-gradient scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
       </Link>
-    </motion.div>
+    </article>
   );
 };
 

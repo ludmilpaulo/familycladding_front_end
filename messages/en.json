@@ -1,0 +1,41 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact",
+    "blog": "Insights",
+    "faq": "FAQ",
+    "clientLogin": "Client login",
+    "language": "Language"
+  },
+  "cta": {
+    "quote": "Request a quote",
+    "viewServices": "View services",
+    "viewProjects": "View projects",
+    "contact": "Contact us",
+    "readMore": "Read more"
+  },
+  "header": {
+    "tagline": "For all kind of claddings",
+    "hours": "Mon–Fri 08:00–17:00"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "home": {
+    "eyebrow": "Craftsmanship without borders",
+    "headline": "Stone façades built for lasting presence",
+    "subhead": "From Cape Town quarries to international briefs, Family Cladding delivers consistent material quality, precise installation, and architecture-ready finishes.",
+    "servicesTitle": "Specialist cladding solutions",
+    "projectsTitle": "Recent projects",
+    "testimonialsTitle": "Client voices"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong. Please try again."
+  }
+}

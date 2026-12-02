@@ -2,6 +2,7 @@
 import React from 'react';
 import AdminLayout from '@/components/AdminLayout';
 import CRUDTable from '@/components/CRUDTable';
+import { mediaUrl } from '@/lib/config';
 
 const ServicesAdmin: React.FC = () => {
   const columns = [
@@ -13,7 +14,7 @@ const ServicesAdmin: React.FC = () => {
       label: 'Logo',
       render: (value: string) => (
         value ? (
-          <img src={`https://lopes.pythonanywhere.com${value}`} alt="Service Logo" className="w-16 h-16 object-cover rounded" />
+          <img src={mediaUrl(value)} alt="Service Logo" className="w-16 h-16 object-cover rounded" />
         ) : (
           <span className="text-gray-400">No logo</span>
         )
@@ -34,7 +35,7 @@ const ServicesAdmin: React.FC = () => {
     { key: 'title', label: 'Service Title', type: 'text' as const, required: true },
     { key: 'description', label: 'Description', type: 'textarea' as const, required: true },
     { key: 'price', label: 'Price', type: 'number' as const },
-    { key: 'logo', label: 'Service Logo', type: 'file' as const },
+    { key: 'logo', label: 'Service Logo', type: 'file' as const, uploadName: 'image' },
   ];
 
   return (

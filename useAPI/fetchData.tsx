@@ -1,5 +1,5 @@
-
-export const baseAPI = "https://lopes.pythonanywhere.com"
+export { baseAPI, mediaUrl } from '@/lib/config';
+import { baseAPI, unwrapList } from '@/lib/config';
 
 import axios from 'axios';
 import { ContactFormData, Service, TeamMemberData, WhyChooseUsData } from '@/types';
@@ -9,7 +9,7 @@ import { Project } from '@/types';
 export const fetchServices = async (): Promise<Service[]> => {
   const res = await fetch(`${baseAPI}/service/services/`);
   const data = await res.json();
-  return data;
+  return unwrapList<Service>(data);
 };
 
 
@@ -20,7 +20,7 @@ export const CarouselListCreateAPIView = async () => {
       throw new Error('Network response was not ok');
     }
     const data = await response.json();
-    return data;
+    return unwrapList(data);
   } catch (error) {
     console.error('Error fetching images:', error);
     throw error;
@@ -37,31 +37,7 @@ const fetchProjects = async (): Promise<Project[]> => {
     if (!response.ok) {
       throw new Error('Failed to fetch projects');
     }
-    const data: Project[] = await response.json();
-
-    // Update the project name and description of each project
-    const updatedData = data.map((project, index) => ({
-      ...project,
-      name: index === 1 
-        ? "Tiling" // Change name of second project to Tiling
-        : project.name, // Keep name unchanged for other projects
-
-      description: index === 0
-        ? project.description
-            .replace("Brick works", "Brick work")
-            .replace("brickd", "Durable and precise brickwork for residential and commercial projects.")
-        : index === 1
-        ? project.description
-            .replace("tile", "Tiling")
-            .replace("porject", "Expert tiling services for stylish, durable, and high-quality finishes.")
-        : index === 2
-        ? "Professional wayside suspended ceiling installations for enhanced acoustics and aesthetics."
-        : index === 3
-          ? "Durable and precise brickwork for residential and commercial projects." // Fourth project
-        : project.description, // No changes for other projects
-    }));
-
-    return updatedData;
+    return unwrapList<Project>(await response.json());
   } catch (error) {
     console.error('Error fetching projects:', error);
     return [];
@@ -97,8 +73,7 @@ export async function fetchAboutUsData(): Promise<AboutUsData | null> {
       throw new Error('Failed to fetch data');
     }
     const data = await response.json();
-    // Assuming the API returns an array and we want the first item
-    return data[0] || null;
+    return unwrapList<AboutUsData>(data)[0] || null;
   } catch (error) {
     console.error('Error fetching about us data:', error);
     return null;
@@ -109,17 +84,17 @@ export async function fetchAboutUsData(): Promise<AboutUsData | null> {
 
 
 
-
 export const fetchTeamData = async (): Promise<TeamMemberData[]> => {
   const response = await fetch(`${baseAPI}/info/teams/`);
   const data = await response.json();
-  return data;
+  return unwrapList<TeamMemberData>(data);
 };
 
 export const fetchWhyChooseUsData = async (): Promise<WhyChooseUsData> => {
   const response = await fetch(`${baseAPI}/info/whychooseus/`);
   const data = await response.json();
-  return data;
+  const list = unwrapList<WhyChooseUsData>(data);
+  return list[0] ?? (data as WhyChooseUsData);
 };
 
 export const submitContactForm = async (formData: ContactFormData): Promise<void> => {
@@ -147,8 +122,8 @@ export interface Testimonial {
 
 export const fetchTestimonials = async (): Promise<Testimonial[]> => {
   try {
-    const response = await axios.get<Testimonial[]>(`${baseAPI}/info/testimonials/`);
-    return response.data;
+    const response = await axios.get(`${baseAPI}/info/testimonials/`);
+    return unwrapList<Testimonial>(response.data);
   } catch (error) {
     throw new Error('Failed to fetch testimonials');
   }
@@ -165,4 +140,3 @@ export const postTestimonial = async (formData: FormData): Promise<void> => {
     throw new Error('Failed to post testimonial');
   }
 };
-

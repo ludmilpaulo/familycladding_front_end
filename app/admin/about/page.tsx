@@ -2,6 +2,7 @@
 import React from 'react';
 import AdminLayout from '@/components/AdminLayout';
 import CRUDTable from '@/components/CRUDTable';
+import { mediaUrl } from '@/lib/config';
 
 const AboutUsAdmin: React.FC = () => {
   const columns = [
@@ -15,7 +16,7 @@ const AboutUsAdmin: React.FC = () => {
       label: 'Logo',
       render: (value: string) => (
         value ? (
-          <img src={`https://lopes.pythonanywhere.com${value}`} alt="Logo" className="w-16 h-16 object-cover rounded" />
+          <img src={mediaUrl(value)} alt="Logo" className="w-16 h-16 object-cover rounded" />
         ) : (
           <span className="text-gray-400">No logo</span>
         )
@@ -30,8 +31,8 @@ const AboutUsAdmin: React.FC = () => {
     { key: 'phone', label: 'Phone', type: 'text' as const },
     { key: 'address', label: 'Address', type: 'text' as const },
     { key: 'born_date', label: 'Founded Date', type: 'date' as const },
-    { key: 'logo', label: 'Logo', type: 'file' as const },
-    { key: 'backgroundImage', label: 'Background Image', type: 'file' as const },
+    { key: 'logo', label: 'Logo', type: 'file' as const, uploadName: 'image' },
+    { key: 'backgroundImage', label: 'Background Image', type: 'file' as const, uploadName: 'image' },
     { key: 'whatsapp', label: 'WhatsApp URL', type: 'url' as const },
     { key: 'linkedin', label: 'LinkedIn URL', type: 'url' as const },
     { key: 'facebook', label: 'Facebook URL', type: 'url' as const },

@@ -1,0 +1,41 @@
+{
+  "nav": {
+    "home": "Início",
+    "services": "Serviços",
+    "projects": "Projetos",
+    "about": "Sobre",
+    "contact": "Contacto",
+    "blog": "Artigos",
+    "faq": "FAQ",
+    "clientLogin": "Área do cliente",
+    "language": "Idioma"
+  },
+  "cta": {
+    "quote": "Pedir orçamento",
+    "viewServices": "Ver serviços",
+    "viewProjects": "Ver projetos",
+    "contact": "Contacte-nos",
+    "readMore": "Ler mais"
+  },
+  "header": {
+    "tagline": "Para todos os tipos de revestimentos",
+    "hours": "Seg–Sex 08:00–17:00"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados.",
+    "privacy": "Privacidade",
+    "terms": "Termos"
+  },
+  "home": {
+    "eyebrow": "Artesanato sem fronteiras",
+    "headline": "Fachadas em pedra com presença duradoura",
+    "subhead": "Das pedreiras da Cidade do Cabo a projetos internacionais, a Family Cladding entrega qualidade de material, instalação precisa e acabamentos prontos para a arquitetura.",
+    "servicesTitle": "Soluções especializadas de revestimento",
+    "projectsTitle": "Projetos recentes",
+    "testimonialsTitle": "Vozes dos clientes"
+  },
+  "common": {
+    "loading": "A carregar…",
+    "error": "Algo correu mal. Tente novamente."
+  }
+}

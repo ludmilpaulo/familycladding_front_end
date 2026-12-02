@@ -8,10 +8,22 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      colors: {
+        brand: {
+          black: "#0a0a0a",
+          ink: "#111111",
+          gold: "#c9a227",
+          "gold-light": "#f0e090",
+          "gold-deep": "#9a7420",
+          bronze: "#b08030",
+        },
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
+      boxShadow: {
+        soft: "0 18px 40px -24px rgba(10, 10, 10, 0.45)",
       },
     },
   },

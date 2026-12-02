@@ -1,0 +1,41 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "projects": "Projets",
+    "about": "À propos",
+    "contact": "Contact",
+    "blog": "Articles",
+    "faq": "FAQ",
+    "clientLogin": "Espace client",
+    "language": "Langue"
+  },
+  "cta": {
+    "quote": "Demander un devis",
+    "viewServices": "Voir les services",
+    "viewProjects": "Voir les projets",
+    "contact": "Nous contacter",
+    "readMore": "Lire la suite"
+  },
+  "header": {
+    "tagline": "Pour tous types de revêtements",
+    "hours": "Lun–Ven 08:00–17:00"
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "privacy": "Confidentialité",
+    "terms": "Conditions"
+  },
+  "home": {
+    "eyebrow": "Savoir-faire sans frontières",
+    "headline": "Façades en pierre conçues pour durer",
+    "subhead": "Des carrières du Cap aux projets internationaux, Family Cladding assure qualité des matériaux, pose précise et finitions architecturales.",
+    "servicesTitle": "Solutions de revêtement spécialisées",
+    "projectsTitle": "Projets récents",
+    "testimonialsTitle": "Avis clients"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "error": "Une erreur s’est produite. Réessayez."
+  }
+}

@@ -2,6 +2,7 @@
 import React from 'react';
 import AdminLayout from '@/components/AdminLayout';
 import CRUDTable from '@/components/CRUDTable';
+import { mediaUrl } from '@/lib/config';
 
 const TeamAdmin: React.FC = () => {
   const columns = [
@@ -13,7 +14,7 @@ const TeamAdmin: React.FC = () => {
       label: 'Photo',
       render: (value: string) => (
         value ? (
-          <img src={`https://lopes.pythonanywhere.com${value}`} alt="Team Member" className="w-16 h-16 object-cover rounded-full" />
+          <img src={mediaUrl(value)} alt="Team Member" className="w-16 h-16 object-cover rounded-full" />
         ) : (
           <span className="text-gray-400">No photo</span>
         )
@@ -34,7 +35,7 @@ const TeamAdmin: React.FC = () => {
     { key: 'name', label: 'Full Name', type: 'text' as const, required: true },
     { key: 'title', label: 'Position/Title', type: 'text' as const, required: true },
     { key: 'bio', label: 'Bio', type: 'textarea' as const, required: true },
-    { key: 'image', label: 'Profile Photo', type: 'file' as const, required: true },
+    { key: 'image', label: 'Profile Photo', type: 'file' as const, required: true, uploadName: 'image' },
     { key: 'github', label: 'GitHub URL', type: 'url' as const },
     { key: 'linkedin', label: 'LinkedIn URL', type: 'url' as const },
     { key: 'facebook', label: 'Facebook URL', type: 'url' as const },

@@ -1,10 +1,35 @@
 "use client";
-import React, { useEffect, useState } from 'react';
-import AdminLayout from '@/components/AdminLayout';
-import { adminAPI, adminEndpoints } from '@/lib/adminAPI';
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import AdminLayout from "@/components/AdminLayout";
+import { adminAPI, adminEndpoints } from "@/lib/adminAPI";
+import {
+  FaBriefcase,
+  FaComments,
+  FaFileInvoice,
+  FaImages,
+  FaInfoCircle,
+  FaPhoneAlt,
+  FaTools,
+  FaUsers,
+  FaCheckCircle,
+} from "react-icons/fa";
+
+type Stats = {
+  invoices: number;
+  about: number;
+  carousel: number;
+  services: number;
+  projects: number;
+  team: number;
+  testimonials: number;
+  whyChooseUs: number;
+  contacts: number;
+};
 
 const AdminDashboard: React.FC = () => {
-  const [stats, setStats] = useState({
+  const [stats, setStats] = useState<Stats>({
     invoices: 0,
     about: 0,
     carousel: 0,
@@ -16,10 +41,12 @@ const AdminDashboard: React.FC = () => {
     contacts: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
+        setError(null);
         const [
           invoices,
           about,
@@ -53,8 +80,9 @@ const AdminDashboard: React.FC = () => {
           whyChooseUs: whyChooseUs.length,
           contacts: contacts.length,
         });
-      } catch (error) {
-        console.error('Error fetching stats:', error);
+      } catch (err) {
+        console.error(err);
+        setError("Unable to load dashboard stats. Sign in again if this persists.");
       } finally {
         setLoading(false);
       }
@@ -63,91 +91,90 @@ const AdminDashboard: React.FC = () => {
     fetchStats();
   }, []);
 
-  const statCards = [
-    { name: 'Invoices', count: stats.invoices, icon: '🧾', color: 'bg-purple-500' },
-    { name: 'About Us', count: stats.about, icon: 'ℹ️', color: 'bg-blue-500' },
-    { name: 'Carousel Items', count: stats.carousel, icon: '🎠', color: 'bg-indigo-500' },
-    { name: 'Services', count: stats.services, icon: '🔧', color: 'bg-green-500' },
-    { name: 'Projects', count: stats.projects, icon: '📁', color: 'bg-yellow-500' },
-    { name: 'Team Members', count: stats.team, icon: '👥', color: 'bg-pink-500' },
-    { name: 'Testimonials', count: stats.testimonials, icon: '💬', color: 'bg-red-500' },
-    { name: 'Why Choose Us', count: stats.whyChooseUs, icon: '⭐', color: 'bg-orange-500' },
-    { name: 'Contacts', count: stats.contacts, icon: '📞', color: 'bg-gray-500' },
+  const cards = [
+    { name: "Invoices", count: stats.invoices, href: "/admin/invoices", icon: FaFileInvoice },
+    { name: "Services", count: stats.services, href: "/admin/services", icon: FaTools },
+    { name: "Projects", count: stats.projects, href: "/admin/projects", icon: FaBriefcase },
+    { name: "Contacts", count: stats.contacts, href: "/admin/contacts", icon: FaPhoneAlt },
+    { name: "Carousel", count: stats.carousel, href: "/admin/carousel", icon: FaImages },
+    { name: "Team", count: stats.team, href: "/admin/team", icon: FaUsers },
+    { name: "Testimonials", count: stats.testimonials, href: "/admin/testimonials", icon: FaComments },
+    { name: "About", count: stats.about, href: "/admin/about", icon: FaInfoCircle },
+    { name: "Why Choose Us", count: stats.whyChooseUs, href: "/admin/why-choose-us", icon: FaCheckCircle },
   ];
 
-  if (loading) {
-    return (
-      <AdminLayout>
-        <div className="flex items-center justify-center h-64">
-          <div className="text-lg">Loading dashboard...</div>
-        </div>
-      </AdminLayout>
-    );
-  }
+  const quickActions = [
+    { href: "/admin/invoices", label: "Create invoice", hint: "VAT on/off billing" },
+    { href: "/admin/attendance", label: "Log attendance", hint: "Days, weeks & pay totals" },
+    { href: "/admin/documents", label: "Write document", hint: "Letterhead & e-sign" },
+    { href: "/admin/contacts", label: "Review enquiries", hint: "Lead inbox" },
+  ];
 
   return (
     <AdminLayout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-          <p className="mt-2 text-gray-600">Overview of your Family Cladding content</p>
+          <p className="eyebrow !text-brand-gold-deep">Overview</p>
+          <div className="gold-rule mt-3 mb-3" />
+          <h1 className="font-display text-3xl sm:text-4xl text-brand-ink">Dashboard</h1>
+          <p className="mt-2 text-[var(--text-secondary)]">
+            Content and billing overview for Family Cladding.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {statCards.map((stat) => (
-            <div key={stat.name} className="bg-white rounded-lg shadow p-6">
-              <div className="flex items-center">
-                <div className={`p-3 rounded-full ${stat.color} text-white`}>
-                  <span className="text-2xl">{stat.icon}</span>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">{stat.name}</p>
-                  <p className="text-2xl font-semibold text-gray-900">{stat.count}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        {error && (
+          <div className="rounded-sm border border-rose-200 bg-rose-50 px-4 py-3 text-rose-800 text-sm">
+            {error}
+          </div>
+        )}
 
-        <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <a
-              href="/admin/invoices"
-              className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <div className="text-center">
-                <div className="text-2xl mb-2">🧾</div>
-                <div className="font-medium">Manage Invoices</div>
-              </div>
-            </a>
-            <a
-              href="/admin/about"
-              className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <div className="text-center">
-                <div className="text-2xl mb-2">ℹ️</div>
-                <div className="font-medium">Manage About Us</div>
-              </div>
-            </a>
-            <a
-              href="/admin/services"
-              className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <div className="text-center">
-                <div className="text-2xl mb-2">🔧</div>
-                <div className="font-medium">Manage Services</div>
-              </div>
-            </a>
-            <a
-              href="/admin/projects"
-              className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <div className="text-center">
-                <div className="text-2xl mb-2">📁</div>
-                <div className="font-medium">Manage Projects</div>
-              </div>
-            </a>
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="h-28 rounded-sm bg-black/5 animate-pulse" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {cards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link
+                  key={card.name}
+                  href={card.href}
+                  className="admin-card p-5 hover:border-brand-gold transition-colors group"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+                        {card.name}
+                      </p>
+                      <p className="mt-2 font-display text-3xl text-brand-ink">{card.count}</p>
+                    </div>
+                    <span className="h-10 w-10 rounded-sm bg-brand-black text-brand-gold flex items-center justify-center group-hover:bg-gold-gradient group-hover:text-brand-black transition-colors">
+                      <Icon className="text-sm" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="admin-card p-6">
+          <p className="eyebrow !text-brand-gold-deep">Quick actions</p>
+          <div className="gold-rule mt-3 mb-5" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {quickActions.map((action) => (
+              <Link
+                key={action.href}
+                href={action.href}
+                className="rounded-sm border border-[var(--border-soft)] p-4 hover:border-brand-gold transition-colors"
+              >
+                <p className="font-semibold text-brand-ink">{action.label}</p>
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">{action.hint}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </div>
