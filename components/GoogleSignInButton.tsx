@@ -30,7 +30,7 @@ const GoogleSignInButton: React.FC<Props> = ({ onCredential, disabled }) => {
   // even when Vercel env is missing (must match backend GOOGLE_CLIENT_ID).
   const clientId =
     process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ||
-    "984654631623-1ksgcs507kq2btkbescpjt74bf38vbni.apps.googleusercontent.com";
+    "913838823138-kbibo823pr1vvjlitphh34rgam8mjo1s.apps.googleusercontent.com";
 
   useEffect(() => {
     onCredentialRef.current = onCredential;
