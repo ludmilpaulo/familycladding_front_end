@@ -9,7 +9,12 @@ export type ClientUser = {
   email: string;
   name: string;
   is_staff?: boolean;
+  is_superuser?: boolean;
 };
+
+export function isAdminUser(user?: ClientUser | null) {
+  return Boolean(user?.is_staff || user?.is_superuser);
+}
 
 export type ClientProfile = {
   id: number;
@@ -123,6 +128,30 @@ function storeSession(data: AuthResponse) {
   if (data.user) localStorage.setItem(USER_KEY, JSON.stringify(data.user));
 }
 
+/** Staff/superusers go to the admin dashboard; clients stay in the portal. */
+export function finalizeAuth(data: AuthResponse): "/admin" | "/client" {
+  if (isAdminUser(data.user)) {
+    localStorage.setItem("admin_token", data.access);
+    if (data.refresh) localStorage.setItem("admin_refresh", data.refresh);
+    clearClientSession();
+    return "/admin";
+  }
+  storeSession(data);
+  return "/client";
+}
+
+export function promoteClientSessionToAdmin(): boolean {
+  if (typeof window === "undefined") return false;
+  const user = getClientUser();
+  if (!isAdminUser(user)) return false;
+  const token = localStorage.getItem(TOKEN_KEY);
+  const refresh = localStorage.getItem(REFRESH_KEY);
+  if (token) localStorage.setItem("admin_token", token);
+  if (refresh) localStorage.setItem("admin_refresh", refresh);
+  clearClientSession();
+  return true;
+}
+
 async function refreshAccessToken(): Promise<string | null> {
   const refresh = localStorage.getItem(REFRESH_KEY);
   if (!refresh) return null;
@@ -192,8 +221,7 @@ export const clientAPI = {
     });
     if (!response.ok) throw new Error(await readError(response, "Registration failed"));
     const data = (await response.json()) as AuthResponse;
-    storeSession(data);
-    return data;
+    return { ...data, destination: finalizeAuth(data) };
   },
 
   login: async (email: string, password: string) => {
@@ -204,8 +232,7 @@ export const clientAPI = {
     });
     if (!response.ok) throw new Error(await readError(response, "Login failed"));
     const data = (await response.json()) as AuthResponse;
-    storeSession(data);
-    return data;
+    return { ...data, destination: finalizeAuth(data) };
   },
 
   googleLogin: async (idToken: string) => {
@@ -216,8 +243,7 @@ export const clientAPI = {
     });
     if (!response.ok) throw new Error(await readError(response, "Google sign-in failed"));
     const data = (await response.json()) as AuthResponse;
-    storeSession(data);
-    return data;
+    return { ...data, destination: finalizeAuth(data) };
   },
 
   me: async () => {

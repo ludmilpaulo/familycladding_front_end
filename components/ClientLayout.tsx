@@ -14,7 +14,13 @@ import {
   FaTimes,
   FaUser,
 } from "react-icons/fa";
-import { clearClientSession, getClientToken, getClientUser } from "@/lib/clientAPI";
+import {
+  clearClientSession,
+  getClientToken,
+  getClientUser,
+  isAdminUser,
+  promoteClientSessionToAdmin,
+} from "@/lib/clientAPI";
 
 const nav = [
   { href: "/client", label: "Dashboard", icon: FaHome, exact: true },
@@ -35,6 +41,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   useEffect(() => {
     if (!getClientToken()) {
       router.replace("/client/login");
+      return;
+    }
+    if (isAdminUser(getClientUser()) && promoteClientSessionToAdmin()) {
+      router.replace("/admin");
       return;
     }
     setReady(true);

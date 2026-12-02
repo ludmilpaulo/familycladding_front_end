@@ -4,7 +4,13 @@ import React, { useCallback, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
-import { clientAPI, getClientToken } from "@/lib/clientAPI";
+import {
+  clientAPI,
+  getClientToken,
+  getClientUser,
+  isAdminUser,
+  promoteClientSessionToAdmin,
+} from "@/lib/clientAPI";
 
 export default function ClientSignupPage() {
   const router = useRouter();
@@ -19,7 +25,17 @@ export default function ClientSignupPage() {
   const [loading, setLoading] = useState(false);
 
   React.useEffect(() => {
-    if (getClientToken()) router.replace("/client");
+    if (typeof window !== "undefined" && localStorage.getItem("admin_token")) {
+      router.replace("/admin");
+      return;
+    }
+    if (getClientToken()) {
+      if (isAdminUser(getClientUser()) && promoteClientSessionToAdmin()) {
+        router.replace("/admin");
+        return;
+      }
+      router.replace("/client");
+    }
   }, [router]);
 
   const onGoogle = useCallback(
@@ -27,8 +43,8 @@ export default function ClientSignupPage() {
       try {
         setLoading(true);
         setError(null);
-        await clientAPI.googleLogin(idToken);
-        router.push("/client");
+        const { destination } = await clientAPI.googleLogin(idToken);
+        router.push(destination);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Google sign-up failed");
       } finally {
@@ -43,14 +59,14 @@ export default function ClientSignupPage() {
     try {
       setLoading(true);
       setError(null);
-      await clientAPI.register({
+      const { destination } = await clientAPI.register({
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
         company: form.company.trim(),
         password: form.password,
       });
-      router.push("/client");
+      router.push(destination);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign-up failed");
     } finally {
